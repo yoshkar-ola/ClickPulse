@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClickPulse — аналитика событий</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div><span class="mark" aria-hidden="true">▰</span> ClickPulse</div>
+    <nav><a href="/docs">Swagger API ↗</a></nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1>Поток событий</h1>
+        <p>Аналитика по проекту · автообновление каждые 10 секунд</p>
+      </div>
+      <form id="filters">
+          <label>Проект <input name="project" value="demo" required maxlength="64" pattern="[a-zA-Z0-9_\-]{1,64}" title="Латинские буквы, цифры, дефис или подчёркивание"></label>
+        <label>Период
+          <select name="window">
+            <option value="1h">Последний час</option>
+            <option value="24h" selected>Последние 24 часа</option>
+            <option value="7d">Последние 7 дней</option>
+          </select>
+        </label>
+        <button type="submit">Показать</button>
+      </form>
+    </section>
+    <p id="status" role="status">Загрузка отчёта…</p>
+    <section class="metrics" aria-label="Сводка по проекту">
+      <article><span>Всего событий</span><strong id="total">—</strong></article>
+      <article><span>Уникальные пользователи · оценка</span><strong id="users">—</strong></article>
+    </section>
+    <div class="detail">
+      <section class="panel">
+        <h2>Динамика событий</h2>
+        <p id="chart-caption">Количество событий за интервал</p>
+        <div id="chart" class="chart" aria-label="Количество событий за каждый интервал" role="group"></div>
+        <div id="chart-axis" class="chart-axis"></div>
+      </section>
+      <section class="panel">
+        <h2>Популярные события</h2>
+        <table>
+          <thead><tr><th scope="col">Событие</th><th scope="col">Всего</th></tr></thead>
+          <tbody id="top"></tbody>
+        </table>
+      </section>
+    </div>
+    <footer><button type="button" class="secondary" id="seed">Добавить демособытия</button><span id="seed-status" role="status">Данные попадут в проект demo</span></footer>
+  </main>
+</body>
+</html>
