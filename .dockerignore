@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!requirements.txt
+!clickpulse/
+!clickpulse/**
+!scripts/
+!scripts/**
+**/__pycache__/
